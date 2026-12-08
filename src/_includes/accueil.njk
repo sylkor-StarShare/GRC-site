@@ -1,0 +1,13 @@
+---
+layout: base.njk
+classe_page: page-accueil
+---
+<div class="hero-accueil" style="--fond:url('{{ fond }}')">
+  <img class="hero-logo" src="{{ site.logo }}" alt="">
+  <p class="hero-titre">Grand Raid des Cathares</p>
+  <p class="hero-sous-titre">Ultra trail au cœur des pays cathares · Carcassonne</p>
+  <a class="bouton principal" href="/inscriptions-et-tarifs/">Inscriptions et tarifs</a>
+</div>
+<div class="contenu">
+{{ content | sections | safe }}
+</div>

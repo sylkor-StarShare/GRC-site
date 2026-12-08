@@ -1,0 +1,3 @@
+# Anciennes adresses WordPress vers les nouvelles (Cloudflare Pages)
+/index.php/*            /:splat           301
+/wp-content/uploads/*   /u/:splat         301

@@ -1,0 +1,5 @@
+<ul class="liste-courses">
+{%- for c in collections.courses %}
+  <li style="--couleur:{{ c.data.couleur }}"><a href="{{ c.url }}"><strong>{{ c.data.title }}</strong></a> <span>{{ c.data.distance }} · {{ c.data.denivele }} · {{ c.data.date_depart }} à {{ c.data.heure }}</span></li>
+{%- endfor %}
+</ul>

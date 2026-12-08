@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == "/" %}{{ site.nom }}{% else %}{{ title }} | {{ site.nom }}{% endif %}</title>
+<meta name="description" content="{{ description }}">
+<meta property="og:title" content="{{ title }} | {{ site.nom }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ site.url }}{{ image or fond or '/u/2024/01/2023_1027_09124400-scaled-e1705659830533.jpg' }}">
+<link rel="icon" href="/u/2022/12/LOGO-GRC-noire-pour-site-.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="{{ classe_page or 'page' }}">
+<header class="entete">
+  <a class="logo" href="/"><img src="{{ site.logo }}" alt="{{ site.nom }}"></a>
+  <button class="burger" aria-expanded="false" aria-controls="menu" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')!=='true');document.body.classList.toggle('menu-ouvert')">Menu</button>
+  <nav id="menu" aria-label="Menu principal">
+    <ul>
+    {%- for m in site.menu %}
+      {%- if m.sous == "courses" %}
+      <li class="a-sous-menu"><span>{{ m.titre }}</span>
+        <ul>{% for c in collections.courses %}<li><a href="{{ c.url }}">{{ c.data.title }}</a></li>{% endfor %}</ul>
+      </li>
+      {%- elif m.liens %}
+      <li class="a-sous-menu"><span>{{ m.titre }}</span>
+        <ul>{% for l in m.liens %}<li><a href="{{ l.url }}">{{ l.titre }}</a></li>{% endfor %}</ul>
+      </li>
+      {%- else %}
+      <li><a href="{{ m.url }}">{{ m.titre }}</a></li>
+      {%- endif %}
+    {%- endfor %}
+      <li><a class="bouton principal" href="{{ site.inscription }}">Je m'inscris</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+{{ content | safe }}
+</main>
+
+<footer class="pied">
+  <div class="pied-grille">
+    <div><a href="/"><img class="pied-logo" src="{{ site.logo }}" alt="{{ site.nom }}"></a></div>
+    <div>
+      <h3>Contact</h3>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a><br>{{ site.adresse }}</p>
+    </div>
+    <div>
+      <h3>Informations</h3>
+      <p><a href="/espace-benevoles/">Bénévoles</a><br><a href="/qui-sommes-nous/">Qui sommes-nous ?</a></p>
+    </div>
+    <div>
+      <h3>Suivez-nous</h3>
+      <p>{% for r in site.reseaux %}<a href="{{ r.url }}">{{ r.nom }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    </div>
+  </div>
+  <p class="pied-bas">© Association Grand Raid des Cathares · <a href="/mentions-legales/">Mentions légales</a> · <a href="/privacy-policy/">Politique de confidentialité</a></p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

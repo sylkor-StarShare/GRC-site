@@ -1,0 +1,29 @@
+{
+  "nom": "Grand Raid des Cathares",
+  "url": "https://www.grandraid-cathares.fr",
+  "logo": "/u/2022/12/LOGO-GRC-noire-pour-site-.png",
+  "email": "organisation@grandraid-cathares.fr",
+  "adresse": "Centre des Congrès - Carcassonne",
+  "inscription": "https://in.inktape.net/grc-2026",
+  "reseaux": [
+    { "nom": "Facebook", "url": "https://www.facebook.com/grandraiddescathares/" },
+    { "nom": "Instagram", "url": "https://www.instagram.com/grand_raid_des_cathares/" },
+    { "nom": "YouTube", "url": "https://www.youtube.com/@grcathares" },
+    { "nom": "LinkedIn", "url": "https://fr.linkedin.com/company/grand-raid-cathares" }
+  ],
+  "menu": [
+    { "titre": "Nos courses", "sous": "courses" },
+    { "titre": "Espace coureurs", "liens": [
+      { "titre": "FAQ", "url": "/faq/" },
+      { "titre": "Inscriptions et tarifs", "url": "/inscriptions-et-tarifs/" },
+      { "titre": "Règlement", "url": "/reglement2026/" },
+      { "titre": "Infos élites", "url": "/infos-elites/" },
+      { "titre": "Matériels obligatoires", "url": "/materiels-obligatoires/" },
+      { "titre": "Résultats", "url": "/resultats/" },
+      { "titre": "Infos pratiques", "url": "/infos-pratiques/" }
+    ]},
+    { "titre": "Espace bénévoles", "url": "/espace-benevoles/" },
+    { "titre": "Photos", "url": "/photos/" },
+    { "titre": "Partenaires", "url": "/partenaires/" }
+  ]
+}

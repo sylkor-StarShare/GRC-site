@@ -1,0 +1,33 @@
+---
+layout: base.njk
+classe_page: page-course
+---
+<div class="hero-course" style="--fond:url('{{ fond or image }}');--couleur:{{ couleur or '#A7182E' }}">
+  <img class="bouclier" src="{{ badge }}" alt="{{ title }}">
+  <h1>{{ title }}</h1>
+  <a class="bouton principal" href="{{ inscription }}">Je m'inscris</a>
+</div>
+<div class="fiche">
+  <div><h3>Distance et dénivelé</h3><p>{{ distance }}<br>{{ denivele }}</p></div>
+  <div><h3>Date et heure de départ</h3><p>{{ date_depart }}<br>{{ heure }}</p></div>
+  <div><h3>Lieu de départ</h3><p>{% if lieu_lien %}<a href="{{ lieu_lien }}">{{ lieu }}</a>{% else %}{{ lieu }}{% endif %}</p></div>
+  <div><h3>Temps maximum</h3><p>{{ temps_max }}</p></div>
+</div>
+{% if depart_iso %}<div class="compte-a-rebours" data-depart="{{ depart_iso }}" aria-live="polite"></div>{% endif %}
+<div class="contenu">
+{{ content | sections | safe }}
+{% if resultats and resultats.length %}
+<section class="bloc resultats">
+  <h2>Plongez au cœur du {{ title }}</h2>
+  <p>Résultats des éditions précédentes (PDF) :</p>
+  <ul class="liste-pdf">{% for r in resultats %}<li><a href="{{ r.fichier }}">Résultats {{ r.annee }}</a></li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% if trophee %}
+<section class="bloc trophee">
+  <h2>Trophée du {{ title }}</h2>
+  <img src="{{ trophee }}" alt="Trophée {{ title }}" loading="lazy">
+  <p>Les 3 premiers au scratch (hommes et femmes) de chaque course se verront remettre un trophée GRC.</p>
+</section>
+{% endif %}
+</div>

@@ -1,0 +1,9 @@
+---
+layout: base.njk
+---
+<div class="bandeau-titre"{% if image %} style="--fond:url('{{ image }}')"{% endif %}>
+  <h1>{{ title }}</h1>
+</div>
+<div class="contenu">
+{{ content | sections | safe }}
+</div>
